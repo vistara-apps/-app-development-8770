@@ -1,71 +1,53 @@
 import React from 'react'
 
-const AIParamSlider = ({ 
+export default function AIParamSlider({ 
   label, 
   value, 
+  min, 
+  max, 
   onChange, 
-  min = 0, 
-  max = 100, 
-  step = 1, 
-  unit = '', 
-  variant = 'tempo' 
-}) => {
-  const percentage = ((value - min) / (max - min)) * 100
+  variant = 'default',
+  step = 1 
+}) {
+  const getSliderColor = () => {
+    switch (variant) {
+      case 'tempo':
+        return 'accent-primary'
+      case 'intensity':
+        return 'accent-accent'
+      case 'key':
+        return 'accent-purple-500'
+      default:
+        return 'accent-primary'
+    }
+  }
 
   return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-text-primary">{label}</label>
-        <span className="text-sm text-text-secondary">
-          {value}{unit && ` ${unit}`}
+    <div>
+      <div className="flex items-center justify-between mb-2">
+        <label className="text-sm font-medium text-text-primary">
+          {label}
+        </label>
+        <span className="text-sm font-mono text-text-secondary bg-gray-100 px-2 py-1 rounded">
+          {value}
         </span>
       </div>
-      
-      <div className="relative">
-        <input
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          value={value}
-          onChange={(e) => onChange(Number(e.target.value))}
-          className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
-          style={{
-            background: `linear-gradient(to right, var(--color-primary) 0%, var(--color-primary) ${percentage}%, #e5e7eb ${percentage}%, #e5e7eb 100%)`
-          }}
-        />
-        <div 
-          className="absolute top-1/2 transform -translate-y-1/2 w-4 h-4 bg-primary border-2 border-white rounded-full shadow-sm pointer-events-none"
-          style={{ left: `calc(${percentage}% - 8px)` }}
-        />
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(parseInt(e.target.value))}
+        className={`w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider-${variant}`}
+        style={{
+          background: `linear-gradient(to right, hsl(210, 90%, 50%) 0%, hsl(210, 90%, 50%) ${((value - min) / (max - min)) * 100}%, #e5e7eb ${((value - min) / (max - min)) * 100}%, #e5e7eb 100%)`
+        }}
+      />
+      <div className="flex justify-between text-xs text-text-secondary mt-1">
+        <span>{min}</span>
+        <span>{max}</span>
       </div>
-      
-      {/* Preset markers for specific variants */}
-      {variant === 'tempo' && (
-        <div className="flex justify-between text-xs text-text-secondary">
-          <span>Slow</span>
-          <span>Medium</span>
-          <span>Fast</span>
-        </div>
-      )}
-      
-      {variant === 'intensity' && (
-        <div className="flex justify-between text-xs text-text-secondary">
-          <span>Calm</span>
-          <span>Moderate</span>
-          <span>Intense</span>
-        </div>
-      )}
-      
-      {variant === 'key' && (
-        <div className="flex justify-between text-xs text-text-secondary">
-          <span>Low</span>
-          <span>Mid</span>
-          <span>High</span>
-        </div>
-      )}
     </div>
   )
 }
-
-export default AIParamSlider

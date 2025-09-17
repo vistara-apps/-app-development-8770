@@ -1,104 +1,87 @@
 import React, { useState } from 'react'
-import { Play, Pause, Download, Heart, Share2, Music } from 'lucide-react'
+import { Play, Pause, MoreHorizontal, Waveform, Robot } from 'lucide-react'
 
-const TrackCard = ({ track, variant = 'playable' }) => {
+export default function TrackCard({ track, isSelected, onSelect, variant = 'playable' }) {
   const [isPlaying, setIsPlaying] = useState(false)
-  const [isLiked, setIsLiked] = useState(false)
 
-  const handlePlay = () => {
+  const handlePlayToggle = (e) => {
+    e.stopPropagation()
     setIsPlaying(!isPlaying)
-    // In a real app, this would control audio playback
-  }
-
-  if (variant === 'licenseable') {
-    return (
-      <div className="bg-surface rounded-lg shadow-card overflow-hidden hover:shadow-lg transition-shadow">
-        <div className="p-4">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center space-x-3">
-              <button
-                onClick={handlePlay}
-                className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors"
-              >
-                {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-              </button>
-              <div>
-                <h3 className="font-medium text-text-primary">{track.name}</h3>
-                <p className="text-sm text-text-secondary">{track.genre}</p>
-              </div>
-            </div>
-            
-            <div className="text-right">
-              <p className="font-semibold text-text-primary">{track.price}</p>
-              <p className="text-sm text-text-secondary">{track.duration}</p>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <button
-                onClick={() => setIsLiked(!isLiked)}
-                className={`p-1 rounded ${isLiked ? 'text-red-500' : 'text-text-secondary hover:text-red-500'} transition-colors`}
-              >
-                <Heart className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
-              </button>
-              <button className="p-1 text-text-secondary hover:text-text-primary transition-colors">
-                <Share2 className="h-4 w-4" />
-              </button>
-            </div>
-            
-            <button className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-600 transition-colors">
-              License
-            </button>
-          </div>
-        </div>
-      </div>
-    )
   }
 
   return (
-    <div className="bg-surface rounded-lg p-4 shadow-card hover:shadow-lg transition-shadow">
-      <div className="flex items-center space-x-3">
-        <button
-          onClick={handlePlay}
-          className="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
-        >
-          {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
-        </button>
-        
-        <div className="flex-1">
-          <h3 className="font-medium text-text-primary">{track.name}</h3>
-          <div className="flex items-center space-x-2 text-sm text-text-secondary">
-            <span>{track.duration}</span>
-            {track.generatedByAI && (
-              <>
-                <span>•</span>
-                <span className="text-accent">AI Generated</span>
-              </>
-            )}
-            {track.genre && (
-              <>
-                <span>•</span>
-                <span>{track.genre}</span>
-              </>
-            )}
-          </div>
-        </div>
-        
+    <div
+      onClick={onSelect}
+      className={`card cursor-pointer transition-all duration-200 hover:shadow-lg ${
+        isSelected ? 'ring-2 ring-primary' : ''
+      }`}
+    >
+      <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-2">
-          <button className="p-2 text-text-secondary hover:text-text-primary transition-colors">
-            <Download className="h-4 w-4" />
-          </button>
-          <button
-            onClick={() => setIsLiked(!isLiked)}
-            className={`p-2 rounded ${isLiked ? 'text-red-500' : 'text-text-secondary hover:text-red-500'} transition-colors`}
-          >
-            <Heart className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
-          </button>
+          {track.generatedByAI && (
+            <div className="w-6 h-6 bg-accent rounded-full flex items-center justify-center">
+              <Robot className="w-3 h-3 text-white" />
+            </div>
+          )}
+          <h3 className="font-medium text-text-primary truncate">{track.trackName}</h3>
         </div>
+        <button
+          onClick={(e) => e.stopPropagation()}
+          className="p-1 hover:bg-gray-100 rounded transition-colors"
+        >
+          <MoreHorizontal className="w-4 h-4 text-text-secondary" />
+        </button>
       </div>
+
+      {/* Waveform Visualization */}
+      <div className="h-12 bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
+        <Waveform className="w-8 h-8 text-gray-400" />
+      </div>
+
+      {/* Track Info */}
+      <div className="space-y-2 mb-4">
+        {track.metadata?.duration && (
+          <p className="text-xs text-text-secondary">
+            Duration: {track.metadata.duration}
+          </p>
+        )}
+        {track.metadata?.key && (
+          <p className="text-xs text-text-secondary">
+            Key: {track.metadata.key}
+          </p>
+        )}
+        {track.metadata?.bpm && (
+          <p className="text-xs text-text-secondary">
+            BPM: {track.metadata.bpm}
+          </p>
+        )}
+      </div>
+
+      {/* Controls */}
+      <div className="flex items-center space-x-2">
+        <button
+          onClick={handlePlayToggle}
+          className="flex-1 bg-primary text-white py-2 px-4 rounded-lg text-sm font-medium hover:bg-blue-600 transition-colors flex items-center justify-center space-x-1"
+        >
+          {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+          <span>{isPlaying ? 'Pause' : 'Play'}</span>
+        </button>
+
+        {variant === 'licenseable' && (
+          <button className="btn-secondary text-sm py-2">
+            License
+          </button>
+        )}
+      </div>
+
+      {/* Stems indicator */}
+      {track.stemUrls && track.stemUrls.length > 0 && (
+        <div className="mt-3 pt-3 border-t border-gray-100">
+          <p className="text-xs text-text-secondary">
+            {track.stemUrls.length} stems available
+          </p>
+        </div>
+      )}
     </div>
   )
 }
-
-export default TrackCard

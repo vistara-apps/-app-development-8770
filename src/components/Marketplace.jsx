@@ -2,230 +2,225 @@ import React, { useState } from 'react'
 import { Search, Filter, Play, Download, Heart, Star } from 'lucide-react'
 import TrackCard from './TrackCard'
 
-const Marketplace = ({ onPageChange }) => {
+export default function Marketplace() {
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedGenre, setSelectedGenre] = useState('all')
-  const [selectedLicense, setSelectedLicense] = useState('all')
+  const [selectedFilters, setSelectedFilters] = useState({
+    genre: '',
+    mood: '',
+    priceRange: '',
+    license: ''
+  })
 
-  const genres = ['all', 'electronic', 'hip-hop', 'jazz', 'classical', 'rock', 'ambient']
-  const licenseTypes = ['all', 'standard', 'premium', 'exclusive']
-
-  const tracks = [
+  const mockTracks = [
     {
-      id: '1',
-      name: 'Cosmic Journey',
-      artist: 'AI Studio',
-      genre: 'Electronic',
-      duration: '3:45',
-      price: '$15',
-      rating: 4.8,
-      downloads: 1240,
+      trackId: 'market_1',
+      trackName: 'Sunset Vibes',
+      audioFileUrl: '/mock-audio.mp3',
       generatedByAI: true,
-      licenseType: 'standard',
-      tags: ['upbeat', 'synthwave', 'energetic'],
-      previewUrl: '#'
+      metadata: {
+        duration: '2:30',
+        key: 'C Major',
+        bpm: 128,
+        genre: 'electronic',
+        mood: 'uplifting',
+        artist: 'AI Studio',
+        price: '$25',
+        downloads: 142,
+        rating: 4.8
+      }
     },
     {
-      id: '2',
-      name: 'Urban Vibes',
-      artist: 'BeatMaker Pro',
-      genre: 'Hip Hop',
-      duration: '2:58',
-      price: '$25',
-      rating: 4.9,
-      downloads: 890,
+      trackId: 'market_2',
+      trackName: 'Urban Dreams',
+      audioFileUrl: '/mock-audio.mp3',
       generatedByAI: false,
-      licenseType: 'premium',
-      tags: ['chill', 'lo-fi', 'urban'],
-      previewUrl: '#'
+      metadata: {
+        duration: '3:15',
+        key: 'A Minor',
+        bpm: 95,
+        genre: 'hip-hop',
+        mood: 'chill',
+        artist: 'BeatMaker Pro',
+        price: '$35',
+        downloads: 89,
+        rating: 4.6
+      }
     },
     {
-      id: '3',
-      name: 'Peaceful Dawn',
-      artist: 'AI Composer',
-      genre: 'Ambient',
-      duration: '4:12',
-      price: '$12',
-      rating: 4.7,
-      downloads: 567,
+      trackId: 'market_3',
+      trackName: 'Cosmic Journey',
+      audioFileUrl: '/mock-audio.mp3',
       generatedByAI: true,
-      licenseType: 'standard',
-      tags: ['relaxing', 'meditation', 'nature'],
-      previewUrl: '#'
-    },
-    {
-      id: '4',
-      name: 'Jazz Fusion Flow',
-      artist: 'Neural Jazz',
-      genre: 'Jazz',
-      duration: '5:23',
-      price: '$35',
-      rating: 4.9,
-      downloads: 432,
-      generatedByAI: true,
-      licenseType: 'exclusive',
-      tags: ['complex', 'improvisation', 'sophisticated'],
-      previewUrl: '#'
+      metadata: {
+        duration: '4:00',
+        key: 'F# Minor',
+        bpm: 110,
+        genre: 'ambient',
+        mood: 'mysterious',
+        artist: 'Sonic AI',
+        price: '$40',
+        downloads: 234,
+        rating: 4.9
+      }
     }
   ]
 
-  const filteredTracks = tracks.filter(track => {
-    const matchesSearch = track.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         track.artist.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         track.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()))
-    
-    const matchesGenre = selectedGenre === 'all' || 
-                        track.genre.toLowerCase() === selectedGenre.toLowerCase()
-    
-    const matchesLicense = selectedLicense === 'all' || 
-                          track.licenseType === selectedLicense
-    
-    return matchesSearch && matchesGenre && matchesLicense
-  })
+  const genres = ['electronic', 'hip-hop', 'ambient', 'pop', 'rock', 'jazz']
+  const moods = ['uplifting', 'chill', 'mysterious', 'energetic', 'calm', 'happy']
+  const priceRanges = ['Free', '$1-$25', '$26-$50', '$51-$100', '$100+']
+  const licenseTypes = ['Standard', 'Extended', 'Exclusive']
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="space-y-6">
       {/* Header */}
-      <div className="mb-8">
+      <div className="text-center">
         <h1 className="text-3xl font-bold text-text-primary mb-2">Music Marketplace</h1>
-        <p className="text-text-secondary">
-          Discover and license high-quality music for your projects
-        </p>
+        <p className="text-text-secondary">Discover and license high-quality AI-generated and original music</p>
       </div>
 
       {/* Search and Filters */}
-      <div className="bg-surface rounded-lg p-6 shadow-card mb-8">
+      <div className="card">
         <div className="flex flex-col lg:flex-row gap-4">
           {/* Search */}
-          <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-text-secondary" />
-            <input
-              type="text"
-              placeholder="Search tracks, artists, or tags..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
-            />
+          <div className="flex-1">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-text-secondary" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search tracks, artists, or keywords..."
+                className="input-field pl-10"
+              />
+            </div>
           </div>
 
-          {/* Genre Filter */}
-          <div className="lg:w-48">
+          {/* Filters */}
+          <div className="flex flex-wrap gap-3">
             <select
-              value={selectedGenre}
-              onChange={(e) => setSelectedGenre(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+              value={selectedFilters.genre}
+              onChange={(e) => setSelectedFilters(prev => ({ ...prev, genre: e.target.value }))}
+              className="input-field min-w-[120px]"
             >
+              <option value="">All Genres</option>
               {genres.map(genre => (
-                <option key={genre} value={genre}>
-                  {genre === 'all' ? 'All Genres' : genre.charAt(0).toUpperCase() + genre.slice(1)}
-                </option>
+                <option key={genre} value={genre} className="capitalize">{genre}</option>
               ))}
             </select>
-          </div>
 
-          {/* License Filter */}
-          <div className="lg:w-48">
             <select
-              value={selectedLicense}
-              onChange={(e) => setSelectedLicense(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+              value={selectedFilters.mood}
+              onChange={(e) => setSelectedFilters(prev => ({ ...prev, mood: e.target.value }))}
+              className="input-field min-w-[120px]"
             >
-              {licenseTypes.map(license => (
-                <option key={license} value={license}>
-                  {license === 'all' ? 'All Licenses' : license.charAt(0).toUpperCase() + license.slice(1)}
-                </option>
+              <option value="">All Moods</option>
+              {moods.map(mood => (
+                <option key={mood} value={mood} className="capitalize">{mood}</option>
               ))}
             </select>
+
+            <select
+              value={selectedFilters.priceRange}
+              onChange={(e) => setSelectedFilters(prev => ({ ...prev, priceRange: e.target.value }))}
+              className="input-field min-w-[120px]"
+            >
+              <option value="">Any Price</option>
+              {priceRanges.map(range => (
+                <option key={range} value={range}>{range}</option>
+              ))}
+            </select>
+
+            <button className="btn-secondary flex items-center space-x-2">
+              <Filter className="w-4 h-4" />
+              <span>More Filters</span>
+            </button>
           </div>
         </div>
       </div>
 
       {/* Results */}
-      <div className="mb-6">
-        <p className="text-text-secondary">
-          Showing {filteredTracks.length} of {tracks.length} tracks
-        </p>
-      </div>
-
-      {/* Track Grid */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredTracks.map((track) => (
-          <div key={track.id} className="bg-surface rounded-lg shadow-card overflow-hidden hover:shadow-lg transition-shadow">
-            <div className="p-6">
-              {/* Header */}
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex-1">
-                  <h3 className="font-semibold text-text-primary mb-1">{track.name}</h3>
-                  <p className="text-sm text-text-secondary">{track.artist}</p>
-                </div>
-                <button className="text-text-secondary hover:text-red-500 transition-colors">
-                  <Heart className="h-5 w-5" />
-                </button>
-              </div>
-
-              {/* Genre and AI Badge */}
-              <div className="flex items-center space-x-2 mb-4">
-                <span className="px-2 py-1 bg-gray-100 text-xs rounded-full text-text-secondary">
-                  {track.genre}
-                </span>
-                {track.generatedByAI && (
-                  <span className="px-2 py-1 bg-accent/10 text-accent text-xs rounded-full">
-                    AI Generated
-                  </span>
-                )}
-                <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">
-                  {track.licenseType}
-                </span>
-              </div>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1 mb-4">
-                {track.tags.map((tag, index) => (
-                  <span key={index} className="px-2 py-1 bg-gray-50 text-xs rounded text-text-secondary">
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Stats */}
-              <div className="flex items-center justify-between text-sm text-text-secondary mb-4">
-                <div className="flex items-center space-x-1">
-                  <Star className="h-4 w-4 text-yellow-400 fill-current" />
-                  <span>{track.rating}</span>
-                </div>
-                <span>{track.duration}</span>
-                <span>{track.downloads} downloads</span>
-              </div>
-
-              {/* Controls */}
-              <div className="flex items-center justify-between">
-                <button className="flex items-center space-x-2 text-primary hover:text-blue-600 transition-colors">
-                  <Play className="h-4 w-4" />
-                  <span className="text-sm">Preview</span>
-                </button>
-                
-                <div className="flex items-center space-x-3">
-                  <span className="font-bold text-text-primary">{track.price}</span>
-                  <button className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-600 transition-colors">
-                    License
-                  </button>
-                </div>
-              </div>
-            </div>
+      <div>
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-lg font-semibold text-text-primary">
+            Featured Tracks ({mockTracks.length})
+          </h2>
+          <div className="flex items-center space-x-2">
+            <span className="text-sm text-text-secondary">Sort by:</span>
+            <select className="text-sm border border-gray-200 rounded px-2 py-1">
+              <option>Most Popular</option>
+              <option>Newest</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Rating</option>
+            </select>
           </div>
-        ))}
-      </div>
-
-      {/* Empty State */}
-      {filteredTracks.length === 0 && (
-        <div className="text-center py-12">
-          <div className="text-6xl mb-4">🎵</div>
-          <h3 className="text-xl font-semibold text-text-primary mb-2">No tracks found</h3>
-          <p className="text-text-secondary">Try adjusting your search criteria</p>
         </div>
-      )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {mockTracks.map((track) => (
+            <MarketplaceTrackCard key={track.trackId} track={track} />
+          ))}
+        </div>
+      </div>
     </div>
   )
 }
 
-export default Marketplace
+function MarketplaceTrackCard({ track }) {
+  const [isLiked, setIsLiked] = useState(false)
+  const [isPlaying, setIsPlaying] = useState(false)
+
+  return (
+    <div className="card hover:shadow-lg transition-all duration-200">
+      <div className="flex items-start justify-between mb-4">
+        <div className="flex-1">
+          <h3 className="font-semibold text-text-primary mb-1">{track.trackName}</h3>
+          <p className="text-sm text-text-secondary">by {track.metadata.artist}</p>
+        </div>
+        <button
+          onClick={() => setIsLiked(!isLiked)}
+          className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+        >
+          <Heart className={`w-4 h-4 ${isLiked ? 'text-red-500 fill-current' : 'text-text-secondary'}`} />
+        </button>
+      </div>
+
+      {/* Track Info */}
+      <div className="space-y-2 mb-4">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-text-secondary capitalize">{track.metadata.genre}</span>
+          <span className="text-text-secondary capitalize">{track.metadata.mood}</span>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-text-secondary">{track.metadata.duration} • {track.metadata.bpm} BPM</span>
+          <span className="text-text-secondary">{track.metadata.key}</span>
+        </div>
+        <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-1">
+            <Star className="w-3 h-3 text-yellow-400 fill-current" />
+            <span className="text-sm text-text-secondary">{track.metadata.rating}</span>
+          </div>
+          <span className="text-xs text-text-secondary">•</span>
+          <span className="text-xs text-text-secondary">{track.metadata.downloads} downloads</span>
+        </div>
+      </div>
+
+      {/* Price and Actions */}
+      <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+        <div className="text-lg font-bold text-primary">{track.metadata.price}</div>
+        <div className="flex items-center space-x-2">
+          <button
+            onClick={() => setIsPlaying(!isPlaying)}
+            className="p-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+          >
+            <Play className="w-4 h-4 text-text-primary" />
+          </button>
+          <button className="btn-primary text-sm px-4 py-2 flex items-center space-x-1">
+            <Download className="w-3 h-3" />
+            <span>License</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
